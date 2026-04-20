@@ -1,0 +1,264 @@
+{
+  "workflow_name": "daily_rag_digest",
+  "run_id": "ab76f23d8048",
+  "created_at": "2026-04-20T13:25:54.103142+00:00",
+  "steps": [
+    {
+      "agent": "quality-gate-agent",
+      "action": "ensure_model_qualified",
+      "status": "completed",
+      "started_at": "2026-04-20T13:25:54.103142+00:00",
+      "ended_at": "2026-04-20T13:25:54.103142+00:00",
+      "details": {
+        "passed": true,
+        "case_count": 2
+      }
+    },
+    {
+      "agent": "paper-scout-agent",
+      "action": "fetch_and_filter_papers",
+      "status": "completed",
+      "started_at": "2026-04-20T13:25:54.103142+00:00",
+      "ended_at": "2026-04-20T13:25:56.421786+00:00",
+      "details": {
+        "target_date": "2026-04-20",
+        "discovered": 8,
+        "skipped": 1
+      }
+    },
+    {
+      "agent": "summary-agent",
+      "action": "load_local_model",
+      "status": "completed",
+      "started_at": "2026-04-20T13:25:56.421786+00:00",
+      "ended_at": "2026-04-20T13:25:57.691864+00:00",
+      "details": {
+        "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "adapter_dir": "D:\\UserFiles\\Desktop\\pj\\models\\adapters\\rag_digest_lora"
+      }
+    },
+    {
+      "agent": "pdf-ingest-agent",
+      "action": "download_and_extract_pdf",
+      "status": "completed",
+      "started_at": "2026-04-20T13:25:57.691864+00:00",
+      "ended_at": "2026-04-20T13:25:59.040904+00:00",
+      "details": {
+        "paper_id": "2604.16205",
+        "title": "ChemGraph-XANES: An Agentic Framework for XANES Simulation and Analysis",
+        "pdf_path": "D:\\UserFiles\\Desktop\\pj\\downloads\\papers\\2026-04-20\\2604.16205_ChemGraph-XANES_ An Agentic Framework for XANES Simulation and Analysis.pdf",
+        "excerpt_chars": 3000
+      }
+    },
+    {
+      "agent": "summary-agent",
+      "action": "summarize_paper",
+      "status": "completed",
+      "started_at": "2026-04-20T13:25:59.040904+00:00",
+      "ended_at": "2026-04-20T13:26:22.090175+00:00",
+      "details": {
+        "paper_id": "2604.16205",
+        "title": "ChemGraph-XANES: An Agentic Framework for XANES Simulation and Analysis",
+        "summary_chars": 258
+      }
+    },
+    {
+      "agent": "pdf-ingest-agent",
+      "action": "download_and_extract_pdf",
+      "status": "completed",
+      "started_at": "2026-04-20T13:26:22.090175+00:00",
+      "ended_at": "2026-04-20T13:26:51.782048+00:00",
+      "details": {
+        "paper_id": "2604.16175",
+        "title": "MARCH: Multi-Agent Radiology Clinical Hierarchy for CT Report Generation",
+        "pdf_path": "D:\\UserFiles\\Desktop\\pj\\downloads\\papers\\2026-04-20\\2604.16175_MARCH_ Multi-Agent Radiology Clinical Hierarchy for CT Report Generation.pdf",
+        "excerpt_chars": 3000
+      }
+    },
+    {
+      "agent": "summary-agent",
+      "action": "summarize_paper",
+      "status": "completed",
+      "started_at": "2026-04-20T13:26:51.782048+00:00",
+      "ended_at": "2026-04-20T13:27:16.487897+00:00",
+      "details": {
+        "paper_id": "2604.16175",
+        "title": "MARCH: Multi-Agent Radiology Clinical Hierarchy for CT Report Generation",
+        "summary_chars": 852
+      }
+    },
+    {
+      "agent": "pdf-ingest-agent",
+      "action": "download_and_extract_pdf",
+      "status": "completed",
+      "started_at": "2026-04-20T13:27:16.487897+00:00",
+      "ended_at": "2026-04-20T13:27:21.931693+00:00",
+      "details": {
+        "paper_id": "2604.15958",
+        "title": "A Case Study on the Impact of Anonymization Along the RAG Pipeline",
+        "pdf_path": "D:\\UserFiles\\Desktop\\pj\\downloads\\papers\\2026-04-20\\2604.15958_A Case Study on the Impact of Anonymization Along the RAG Pipeline.pdf",
+        "excerpt_chars": 3000
+      }
+    },
+    {
+      "agent": "summary-agent",
+      "action": "summarize_paper",
+      "status": "completed",
+      "started_at": "2026-04-20T13:27:21.931693+00:00",
+      "ended_at": "2026-04-20T13:27:45.336699+00:00",
+      "details": {
+        "paper_id": "2604.15958",
+        "title": "A Case Study on the Impact of Anonymization Along the RAG Pipeline",
+        "summary_chars": 279
+      }
+    },
+    {
+      "agent": "pdf-ingest-agent",
+      "action": "download_and_extract_pdf",
+      "status": "completed",
+      "started_at": "2026-04-20T13:27:45.336699+00:00",
+      "ended_at": "2026-04-20T13:27:53.368654+00:00",
+      "details": {
+        "paper_id": "2604.15945",
+        "title": "RAGognizer: Hallucination-Aware Fine-Tuning via Detection Head Integration",
+        "pdf_path": "D:\\UserFiles\\Desktop\\pj\\downloads\\papers\\2026-04-20\\2604.15945_RAGognizer_ Hallucination-Aware Fine-Tuning via Detection Head Integration.pdf",
+        "excerpt_chars": 3000
+      }
+    },
+    {
+      "agent": "summary-agent",
+      "action": "summarize_paper",
+      "status": "completed",
+      "started_at": "2026-04-20T13:27:53.368654+00:00",
+      "ended_at": "2026-04-20T13:28:11.586797+00:00",
+      "details": {
+        "paper_id": "2604.15945",
+        "title": "RAGognizer: Hallucination-Aware Fine-Tuning via Detection Head Integration",
+        "summary_chars": 161
+      }
+    },
+    {
+      "agent": "pdf-ingest-agent",
+      "action": "download_and_extract_pdf",
+      "status": "completed",
+      "started_at": "2026-04-20T13:28:11.586797+00:00",
+      "ended_at": "2026-04-20T13:28:22.247068+00:00",
+      "details": {
+        "paper_id": "2604.15802",
+        "title": "CHOP: Chunkwise Context-Preserving Framework for RAG on Multi Documents",
+        "pdf_path": "D:\\UserFiles\\Desktop\\pj\\downloads\\papers\\2026-04-20\\2604.15802_CHOP_ Chunkwise Context-Preserving Framework for RAG on Multi Documents.pdf",
+        "excerpt_chars": 3000
+      }
+    },
+    {
+      "agent": "summary-agent",
+      "action": "summarize_paper",
+      "status": "completed",
+      "started_at": "2026-04-20T13:28:22.247068+00:00",
+      "ended_at": "2026-04-20T13:28:45.307869+00:00",
+      "details": {
+        "paper_id": "2604.15802",
+        "title": "CHOP: Chunkwise Context-Preserving Framework for RAG on Multi Documents",
+        "summary_chars": 599
+      }
+    },
+    {
+      "agent": "pdf-ingest-agent",
+      "action": "download_and_extract_pdf",
+      "status": "completed",
+      "started_at": "2026-04-20T13:28:45.307869+00:00",
+      "ended_at": "2026-04-20T13:33:02.280164+00:00",
+      "details": {
+        "paper_id": "2604.15771",
+        "title": "Skill-RAG: Failure-State-Aware Retrieval Augmentation via Hidden-State Probing and Skill Routing",
+        "pdf_path": "D:\\UserFiles\\Desktop\\pj\\downloads\\papers\\2026-04-20\\2604.15771_Skill-RAG_ Failure-State-Aware Retrieval Augmentation via Hidden-State Probing a.pdf",
+        "excerpt_chars": 3000
+      }
+    },
+    {
+      "agent": "summary-agent",
+      "action": "summarize_paper",
+      "status": "completed",
+      "started_at": "2026-04-20T13:33:02.280164+00:00",
+      "ended_at": "2026-04-20T13:33:35.950551+00:00",
+      "details": {
+        "paper_id": "2604.15771",
+        "title": "Skill-RAG: Failure-State-Aware Retrieval Augmentation via Hidden-State Probing and Skill Routing",
+        "summary_chars": 405
+      }
+    },
+    {
+      "agent": "pdf-ingest-agent",
+      "action": "download_and_extract_pdf",
+      "status": "completed",
+      "started_at": "2026-04-20T13:33:35.950551+00:00",
+      "ended_at": "2026-04-20T13:33:37.286310+00:00",
+      "details": {
+        "paper_id": "2604.15663",
+        "title": "CodeMMR: Bridging Natural Language, Code, and Image for Unified Retrieval",
+        "pdf_path": "D:\\UserFiles\\Desktop\\pj\\downloads\\papers\\2026-04-20\\2604.15663_CodeMMR_ Bridging Natural Language, Code, and Image for Unified Retrieval.pdf",
+        "excerpt_chars": 3000
+      }
+    },
+    {
+      "agent": "summary-agent",
+      "action": "summarize_paper",
+      "status": "completed",
+      "started_at": "2026-04-20T13:33:37.286310+00:00",
+      "ended_at": "2026-04-20T13:33:55.944858+00:00",
+      "details": {
+        "paper_id": "2604.15663",
+        "title": "CodeMMR: Bridging Natural Language, Code, and Image for Unified Retrieval",
+        "summary_chars": 186
+      }
+    },
+    {
+      "agent": "pdf-ingest-agent",
+      "action": "download_and_extract_pdf",
+      "status": "completed",
+      "started_at": "2026-04-20T13:33:55.944858+00:00",
+      "ended_at": "2026-04-20T13:33:58.158593+00:00",
+      "details": {
+        "paper_id": "2604.15621",
+        "title": "Rethinking the Necessity of Adaptive Retrieval-Augmented Generation through the Lens of Adaptive Listwise Ranking",
+        "pdf_path": "D:\\UserFiles\\Desktop\\pj\\downloads\\papers\\2026-04-20\\2604.15621_Rethinking the Necessity of Adaptive Retrieval-Augmented Generation through the .pdf",
+        "excerpt_chars": 3000
+      }
+    },
+    {
+      "agent": "summary-agent",
+      "action": "summarize_paper",
+      "status": "completed",
+      "started_at": "2026-04-20T13:33:58.158593+00:00",
+      "ended_at": "2026-04-20T13:34:26.626544+00:00",
+      "details": {
+        "paper_id": "2604.15621",
+        "title": "Rethinking the Necessity of Adaptive Retrieval-Augmented Generation through the Lens of Adaptive Listwise Ranking",
+        "summary_chars": 1002
+      }
+    },
+    {
+      "agent": "mailer-agent",
+      "action": "compose_digest_email",
+      "status": "completed",
+      "started_at": "2026-04-20T13:34:26.626544+00:00",
+      "ended_at": "2026-04-20T13:34:26.840989+00:00",
+      "details": {
+        "paper_count": 8,
+        "attachment_count": 8,
+        "subject": "arXiv RAG 日报 2026-04-20 (8 篇)"
+      }
+    },
+    {
+      "agent": "mailer-agent",
+      "action": "send_digest_email",
+      "status": "completed",
+      "started_at": "2026-04-20T13:34:26.840989+00:00",
+      "ended_at": "2026-04-20T13:34:30.907738+00:00",
+      "details": {
+        "dry_run": false,
+        "preview_path": null
+      }
+    }
+  ]
+}

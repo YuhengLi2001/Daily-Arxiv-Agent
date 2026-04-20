@@ -1,0 +1,114 @@
+{
+  "workflow_name": "daily_rag_digest",
+  "run_id": "128293534ed4",
+  "created_at": "2026-04-05T15:06:35.427058+00:00",
+  "steps": [
+    {
+      "agent": "quality-gate-agent",
+      "action": "ensure_model_qualified",
+      "status": "completed",
+      "started_at": "2026-04-05T15:06:35.427058+00:00",
+      "ended_at": "2026-04-05T15:06:35.434040+00:00",
+      "details": {
+        "passed": true,
+        "case_count": 2
+      }
+    },
+    {
+      "agent": "paper-scout-agent",
+      "action": "fetch_and_filter_papers",
+      "status": "completed",
+      "started_at": "2026-04-05T15:06:35.434040+00:00",
+      "ended_at": "2026-04-05T15:06:37.084739+00:00",
+      "details": {
+        "target_date": "2026-04-05",
+        "discovered": 2,
+        "skipped": 0
+      }
+    },
+    {
+      "agent": "summary-agent",
+      "action": "load_local_model",
+      "status": "completed",
+      "started_at": "2026-04-05T15:06:37.084739+00:00",
+      "ended_at": "2026-04-05T15:06:38.454953+00:00",
+      "details": {
+        "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "adapter_dir": "D:\\UserFiles\\Desktop\\项目1：微调\\models\\adapters\\rag_digest_lora"
+      }
+    },
+    {
+      "agent": "pdf-ingest-agent",
+      "action": "download_and_extract_pdf",
+      "status": "completed",
+      "started_at": "2026-04-05T15:06:38.454953+00:00",
+      "ended_at": "2026-04-05T15:06:38.486456+00:00",
+      "details": {
+        "paper_id": "2604.02276",
+        "title": "De Jure: Iterative LLM Self-Refinement for Structured Extraction of Regulatory Rules",
+        "pdf_path": "D:\\UserFiles\\Desktop\\项目1：微调\\downloads\\papers\\2026-04-05\\2604.02276_De Jure_ Iterative LLM Self-Refinement for Structured Extraction of Regulatory R.pdf",
+        "excerpt_chars": 3000
+      }
+    },
+    {
+      "agent": "summary-agent",
+      "action": "summarize_paper",
+      "status": "completed",
+      "started_at": "2026-04-05T15:06:38.486456+00:00",
+      "ended_at": "2026-04-05T15:07:05.767893+00:00",
+      "details": {
+        "paper_id": "2604.02276",
+        "title": "De Jure: Iterative LLM Self-Refinement for Structured Extraction of Regulatory Rules",
+        "summary_chars": 329
+      }
+    },
+    {
+      "agent": "pdf-ingest-agent",
+      "action": "download_and_extract_pdf",
+      "status": "completed",
+      "started_at": "2026-04-05T15:07:05.767893+00:00",
+      "ended_at": "2026-04-05T15:07:05.782852+00:00",
+      "details": {
+        "paper_id": "2604.02259",
+        "title": "Retrieval-Augmented Question Answering over Scientific Literature for the Electron-Ion Collider",
+        "pdf_path": "D:\\UserFiles\\Desktop\\项目1：微调\\downloads\\papers\\2026-04-05\\2604.02259_Retrieval-Augmented Question Answering over Scientific Literature for the Electr.pdf",
+        "excerpt_chars": 3000
+      }
+    },
+    {
+      "agent": "summary-agent",
+      "action": "summarize_paper",
+      "status": "completed",
+      "started_at": "2026-04-05T15:07:05.782852+00:00",
+      "ended_at": "2026-04-05T15:07:36.058100+00:00",
+      "details": {
+        "paper_id": "2604.02259",
+        "title": "Retrieval-Augmented Question Answering over Scientific Literature for the Electron-Ion Collider",
+        "summary_chars": 973
+      }
+    },
+    {
+      "agent": "mailer-agent",
+      "action": "compose_digest_email",
+      "status": "completed",
+      "started_at": "2026-04-05T15:07:36.058100+00:00",
+      "ended_at": "2026-04-05T15:07:36.176603+00:00",
+      "details": {
+        "paper_count": 2,
+        "attachment_count": 2,
+        "subject": "arXiv RAG 日报 2026-04-05 (2 篇)"
+      }
+    },
+    {
+      "agent": "mailer-agent",
+      "action": "send_digest_email",
+      "status": "completed",
+      "started_at": "2026-04-05T15:07:36.176603+00:00",
+      "ended_at": "2026-04-05T15:07:36.301648+00:00",
+      "details": {
+        "dry_run": true,
+        "preview_path": "D:\\UserFiles\\Desktop\\项目1：微调\\outputs\\last_email_preview.eml"
+      }
+    }
+  ]
+}

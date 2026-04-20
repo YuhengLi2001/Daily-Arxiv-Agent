@@ -1,0 +1,6 @@
+{
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "base_model_dir": "D:\\UserFiles\\Desktop\\项目1：微调\\models\\base\\Qwen__Qwen2.5-0.5B-Instruct",
+  "adapter_dir": "D:\\UserFiles\\Desktop\\项目1：微调\\models\\adapters\\rag_digest_lora",
+  "force_cpu": true
+}
